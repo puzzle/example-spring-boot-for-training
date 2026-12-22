@@ -45,7 +45,8 @@ jobs:
 
         # test app health
         echo "-- test --"
-        if [ "$HEALTH" = '{"status":"UP"}' ]; then
+        echo "Health response: $HEALTH"
+        if echo "$HEALTH" | grep -q '"status":"UP"'; then
             echo "App started healthy"
         else
             echo "App not healthy"

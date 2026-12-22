@@ -8,8 +8,15 @@ LABEL org.opencontainers.image.authors="midcicd@puzzle.ch" \
 
 EXPOSE 8080 9000
 
+# Temporär als root wechseln, um Rechte sauber zu setzen
+USER root
 RUN mkdir -p /tmp/src/
-ADD . /tmp/src/
+COPY --chown=185:0 . /tmp/src/
+# Sicherstellen, dass auch ein vorhandener build-Ordner bzw. /deployments beschreibbar ist
+RUN chown -R 185:0 /tmp/src/ /deployments/
+
+# Zurück zum Standard-Benutzer des Images
+USER 185
 
 RUN cd /tmp/src && sh gradlew build --no-daemon
 

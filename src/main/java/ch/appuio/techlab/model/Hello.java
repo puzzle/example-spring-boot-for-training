@@ -28,7 +28,7 @@ public class Hello implements Serializable {
 	@Size(min = 1, max = 255)
 	private String name;
 
-	@JsonFormat(pattern = "dd.MM.yyyy HH:mm:ss", timezone = "Europe/Zurich")
+	//@JsonFormat(pattern = "dd.MM.yyyy HH:mm:ss", timezone = "Europe/Zurich")
 	private Instant created;
 
 	private String frontend = System.getenv("HOSTNAME");

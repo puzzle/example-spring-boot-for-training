@@ -32,13 +32,13 @@ Run the application locally:
 Build the image with Buildah:
 
 ```bash
-buildah bud -t example-spring-boot-helloworld .
+buildah bud -t example-spring-boot-for-training .
 ```
 
 Run the image with Podman:
 
 ```bash
-podman run -ti -p 8080:8080 -p 9000:9000 localhost/example-spring-boot-helloworld:latest
+podman run -ti -p 8080:8080 -p 9000:9000 localhost/example-spring-boot-for-training:latest
 ```
 
 ## How to Deploy on OpenShift / APPUiO
